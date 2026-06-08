@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30 Motivos do Porquê Eu Te Amo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fff5eb 0%, #ffdfd3 50%, #fca481 100%);
+            --primary-orange: #ff6b35;
+            --orange-accent: #ff9e79;
+            --cream: #fffaf5;
+            --glass-bg: rgba(255, 245, 235, 0.5);
+            --glass-border: rgba(255, 255, 255, 0.7);
+            --text-color: #4a2c11;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Fundo com Estrelas e Brilhos */
+        .stars-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: blink 2s infinite ease-in-out;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0.2; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Corações e Elementos Flutuantes */
+        .heart-particle {
+            position: absolute;
+            color: rgba(255, 107, 53, 0.4);
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) translateX(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) translateX(50px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Container Principal (Aparência de App Mobile) */
+        .app-container {
+            width: 100%;
+            max-width: 412px;
+            height: 100vh;
+            max-height: 915px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            position: relative;
+            text-align: center;
+        }
+
+        /* Efeito Glassmorphism */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 30px 24px;
+            width: 100%;
+            box-shadow: 0 8px 32px 0 rgba(255, 107, 53, 0.15);
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary-orange);
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        /* Botões Estilizados */
+        .btn {
+            background: linear-gradient(45deg, var(--primary-orange), var(--orange-accent));
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+            display: inline-block;
+            text-decoration: none;
+            margin-bottom: 12px;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-spotify { background: #1ED760; box-shadow: 0 4px 15px rgba(30, 215, 96, 0.4); }
+        .btn-youtube { background: #FF0000; box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4); }
+
+        /* Estilos do Cartão de Motivos */
+        .motivo-dia {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-orange);
+            margin-bottom: 10px;
+        }
+
+        .motivo-texto {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .music-box {
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .music-title { font-weight: 600; font-size: 1.05rem; }
+        .music-artist { font-size: 0.9rem; opacity: 0.8; margin-bottom: 8px; }
+        .music-translation { font-size: 0.85rem; font-style: italic; opacity: 0.9; }
+
+        /* Botões de Decisão (Dia 30) */
+        .decision-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            position: relative;
+            height: 60px;
+            width: 100%;
+        }
+
+        #btn-sim, #btn-nao {
+            position: absolute;
+            width: calc(50% - 8px);
+        }
+        #btn-sim { left: 0; }
+        #btn-nao { right: 0; transition: all 0.1s ease; }
+
+        /* Telas de Transição Escondidas */
+        .hidden { display: none !important; }
+
+        /* Efeito de Fade In */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Chuva de corações final */
+        .final-heart {
+            position: absolute;
+            font-size: 30px;
+            animation: fall linear forwards;
+            z-index: 100;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars-container" id="starsContainer"></div>
+    <div id="heartsContainer"></div>
+
+    <div class="app-container">
+
+        <div class="glass-card" id="tela-inicial">
+            <h1>❤️ 30 motivos do porquê eu te amo ❤️</h1>
+            <p>Tenho 30 motivos para te amar.<br>E cada um deles merece ser lembrado com uma música especial.</p>
+            <button class="btn" onclick="iniciarApp()">Começar ❤️</button>
+        </div>
+
+        <div class="glass-card hidden" id="tela-bloqueado">
+            <h1>Amanhã tem mais...</h1>
+            <p style="font-size: 1.2rem;">Você já descobriu o motivo de hoje ❤️<br><br>Volte amanhã para descobrir mais um.</p>
+        </div>
+
+        <div class="glass-card hidden" id="tela-motivo">
+            <div class="motivo-dia" id="dia-label">Dia X</div>
+            <div class="motivo-texto" id="motivo-content">Motivo aqui...</div>
+            
+            <div class="music-box">
+                <div class="music-title" id="musica-nome">Nome da Música</div>
+                <div class="music-artist" id="musica-artista">Artista</div>
+                <div class="music-translation" id="musica-traducao">Significado da tradução romântica...</div>
+            </div>
+
+            <a href="#" target="_blank" class="btn btn-spotify" id="link-spotify">Ouvir no Spotify</a>
+            <a href="#" target="_blank" class="btn btn-youtube" id="link-youtube">Ouvir no YouTube</a>
+        </div>
+
+        <div class="glass-card hidden" id="tela-pedido">
+            <h1 id="pedido-texto-dinamico">❤️</h1>
+            <div class="decision-buttons hidden" id="container-decisao">
+                <button class="btn" id="btn-sim" onclick="aceitarPedido()">💖 Sim</button>
+                <button class="btn" id="btn-nao">😔 Não</button>
+            </div>
+        </div>
+
+        <div class="glass-card hidden" id="tela-final" style="background: rgba(0,0,0,0.85); border: 1px solid var(--primary-orange);">
+            <h1 style="color: var(--primary-orange); font-size: 2.5rem; margin-bottom: 25px;">❤️</h1>
+            <p style="color: #fff; font-size: 1.3rem; font-weight: 600;">Você acabou de me fazer o garoto mais feliz do mundo.</p>
+            <p style="color: var(--orange-accent); font-family: 'Dancing Script', cursive; font-size: 2.2rem;">Eu te amo.</p>
+            <h1 style="color: var(--primary-orange); font-size: 2.5rem; margin-top: 25px;">❤️</h1>
+        </div>
+
+    </div>
+
+    <script>
+        // --- ARRAYS DE DADOS ---
+        const motivos = [
+            "❤️ Seus olhinhos fofos.",
+            "🧡 Seu hiperfoco em laranja.",
+            "🌷 Seu jeito delicado.",
+            "🌀 Seus cachinhos.",
+            "🤍 A forma como você se importa comigo.",
+            "✨ O jeito que você consegue deixar meu dia melhor.",
+            "😊 Seu sorriso.",
+            "🌙 As nossas conversas.",
+            "🫶 Como você presta atenção nos pequenos detalhes.",
+            "🥹 O jeito que você me faz sentir especial.",
+            "🌸 Sua voz.",
+            "☀️ A paz que eu sinto quando estou com você.",
+            "💕 Seu carinho.",
+            "🌹 Seu coração incrível.",
+            "🐻 Seu jeito fofo de ser.",
+            "🎀 A forma como você demonstra amor.",
+            "💫 Como você se empolga falando de algo que você gosta.",
+            "🌼 Sua personalidade. Difícil? Sim. Adorável? Também. E é justamente por isso que eu te amo, garota. ❤️",
+            "🫂 O conforto que você me transmite.",
+            "🌎 Porque o mundo parece mais bonito quando você está nele.",
+            "🎶 Porque tudo fica mais divertido com você.",
+            "💌 Porque você consegue me fazer sorrir sem nem perceber.",
+            "🌺 Porque você é linda, por dentro e por fora.",
+            "🌠 Porque cada momento ao seu lado se torna uma memória especial.",
+            "🩷 Porque eu amo os pequenos detalhes em você.",
+            "🍊 Porque até suas manias me fazem sorrir.",
+            "🫶 Porque você me faz querer ser alguém melhor.",
+            "❤️ Porque eu me sinto em casa quando estou com você.",
+            "✨ Porque desde que você apareceu, minha vida ficou mais bonita.",
+            "♾️ Porque esses 30 motivos são apenas uma pequena parte de tudo o que eu amo em você."
+        ];
+
+        const musicas = [
+            { nome: "Yellow", artista: "Coldplay", traducao: "Olhe para as estrelas, olhe como elas brilham para você e para tudo o que você faz." },
+            { nome: "I Wanna Be Yours", artista: "Arctic Monkeys", traducao: "Eu só quero ser o seu segredo mais profundo, eu só quero ser seu." },
+            { nome: "Until I Found You", artista: "Stephen Sanchez", traducao: "Eu nunca me importaria com mais ninguém até eu encontrar você." },
+            { nome: "Just The Way You Are", artista: "Bruno Mars", traducao: "Quando vejo o seu rosto, não há nada que eu mudaria, porque você é incrível do jeito que é." },
+            { nome: "Dandelions", artista: "Ruth B.", traducao: "Estou rezando para que você seja meu, e penso em você em cada desejo que faço." },
+            { nome: "Photograph", artista: "Ed Sheeran", traducao: "Nós guardamos este amor numa foto, onde nossos olhos nunca se fecham e os corações nunca se quebram." },
+            { nome: "Lover", artista: "Taylor Swift", traducao: "Meu coração foi emprestado e o seu foi azul, tudo está bem quando termina bem para mim e você." },
+            { nome: "Nothing", artista: "Bruno Major", traducao: "Não há nada que eu prefira fazer do que não fazer nada com você." },
+            { nome: "Glue Song", artista: "beabadoobee", traducao: "Eu nunca vi ninguém brilhar tanto quanto você. Você é a cola que me une." },
+            { nome: "From The Start", artista: "Laufey", traducao: "Com cada batida do meu coração, eu sei que te amo desde o começo." },
+            { nome: "Die With A Smile", artista: "Lady Gaga & Bruno Mars", traducao: "Se o mundo estivesse acabando, eu iria querer estar ao seu lado e morrer com um sorriso." },
+            { nome: "Can't Help Falling In Love", artista: "Elvis Presley", traducao: "Como um rio que corre suavemente para o mar, algumas coisas estão destinadas a acontecer." },
+            { nome: "Perfect", artista: "Ed Sheeran", traducao: "Achei uma pessoa forte e doce, e encontrei um amor para carregar mais do que meus segredos." },
+            { nome: "All Of Me", artista: "John Legend", traducao: "Porque tudo de mim ama tudo de você. Suas curvas e todas as suas imperfeições perfeitas." },
+            { nome: "A Thousand Years", artista: "Christina Perri", traducao: "Eu te amei por mil anos, e vou te amar por mais mil." },
+            { nome: "Line Without a Hook", artista: "Ricky Montgomery", traducao: "Minhas bochechas estão vermelhas pensando em você, você é o encaixe perfeito para mim." },
+            { nome: "My Love Mine All Mine", artista: "Mitski", traducao: "Meu amor é todo meu, e eu quero dar tudo dele estritamente para você." },
+            { nome: "Apocalypse", artista: "Cigarettes After Sex", traducao: "Compartilhe todo o seu amor comigo, seu lábio superior está tremendo, saia e dance comigo." },
+            { nome: "Here With Me", artista: "d4vd", traducao: "Eu não quero passar mais nenhum dia sem você aqui comigo envelhecendo do meu lado." },
+            { nome: "Until I Found You (Em Beihold Version)", artista: "Stephen Sanchez & Em Beihold", traducao: "A versão perfeita que descreve a reciprocidade linda do nosso amor." },
+            { nome: "Fallin' All In You", artista: "Shawn Mendes", traducao: "Você causou um impacto profundo em mim, estou me apaixonando completamente por você." },
+            { nome: "Adore You", artista: "Harry Styles", traducao: "Eu caminharia pelo fogo por você, apenas deixe-me te adorar." },
+            { nome: "Golden Hour", artista: "JVKE", traducao: "Você brilha como o pôr do sol em formato de ouro, iluminando meus olhos." },
+            { nome: "Until I Found You (Piano Version)", artista: "Stephen Sanchez", traducao: "As notas suaves do piano contam o quanto minha vida mudou para melhor." },
+            { nome: "Those Eyes", artista: "New West", traducao: "São os seus olhos que me fazem perceber o quanto sou apaixonado por você." },
+            { nome: "You Are The Reason", artista: "Calum Scott", traducao: "Eu escalaria qualquer montanha só para estar perto de você, você é a razão do meu sorriso." },
+            { nome: "Make You Feel My Love", artista: "Adele", traducao: "Eu poderia te oferecer um abraço caloroso para te fazer sentir o tamanho do meu amor." },
+            { nome: "Daylight", artista: "David Kushner", traducao: "Você é a luz do dia que clareia todas as minhas noites escuras." },
+            { nome: "Turning Page", artista: "Sleeping At Last", traducao: "Esperei a vida inteira para me render a você, estamos virando nossa página mais bonita." },
+            { nome: "Until I Found You", artista: "Stephen Sanchez", traducao: "O encerramento perfeito reafirmando que eu estava perdido no mundo até encontrar você." }
+        ];
+
+        const frasesNao = [
+            "Tem certeza?",
+            "Pensa bem...",
+            "Olha o trabalho que eu tive...",
+            "Não vale quebrar meu JavaScript.",
+            "Você sabe a resposta certa ❤️"
+        ];
+        let indexFraseNao = 0;
+
+        // --- SISTEMA DE CONTROLE DE DIAS E LOCALSTORAGE ---
+        function obterDiaAtual() {
+            let progresso = localStorage.getItem('progresso_motivos');
+            let ultimaVisita = localStorage.getItem('ultima_visita');
+            let hoje = new Date().toDateString();
+
+            if (!progresso) {
+                localStorage.setItem('progresso_motivos', '1');
+                localStorage.setItem('ultima_visita', hoje);
+                return 1;
+            }
+
+            progresso = parseInt(progresso);
+
+            if (ultimaVisita === hoje) {
+                return "BLOQUEADO";
+            } else {
+                if (progresso < 30) {
+                    progresso += 1;
+                    localStorage.setItem('progresso_motivos', progresso.toString());
+                    localStorage.setItem('ultima_visita', hoje);
+                }
+                return progresso;
+            }
+        }
+
+        // --- INICIALIZAÇÃO DO APP ---
+        function iniciarApp() {
+            document.getElementById('tela-inicial').classList.add('hidden');
+            const dia = obterDiaAtual();
+
+            if (dia === "BLOQUEADO") {
+                document.getElementById('tela-bloqueado').classList.remove('hidden');
+            } else if (dia === 30) {
+                iniciarDia30();
+            } else {
+                carregarDia(dia);
+            }
+        }
+
+        function carregarDia(dia) {
+            const idx = dia - 1;
+            document.getElementById('dia-label').innerText = `Motivo nº ${dia}`;
+            document.getElementById('motivo-content').innerText = motivos[idx];
+            document.getElementById('musica-nome').innerText = `🎵 ${musicas[idx].nome}`;
+            document.getElementById('musica-artista').innerText = `🎤 ${musicas[idx].artista}`;
+            document.getElementById('musica-traducao').innerText = `💌 ${musicas[idx].traducao}`;
+
+            const query = encodeURIComponent(`${musicas[idx].nome} ${musicas[idx].artista}`);
+            document.getElementById('link-spotify').href = `https://open.spotify.com/search/${query}`;
+            document.getElementById('link-youtube').href = `https://www.youtube.com/results?search_query=${query}`;
+
+            document.getElementById('tela-motivo').classList.remove('hidden');
+        }
+
+        // --- SEQUÊNCIA DO DIA 30 ---
+        function iniciarDia30() {
+            const telaPedido = document.getElementById('tela-pedido');
+            const textoDinamico = document.getElementById('pedido-texto-dinamico');
+            telaPedido.classList.remove('hidden');
+
+            setTimeout(() => {
+                textoDinamico.style.animation = 'none';
+                textoDinamico.innerText = "Na verdade, esses 30 motivos são apenas uma pequena parte de tudo o que eu amo em você.";
+                textoDinamico.style.animation = 'fadeIn 1s forwards';
+            }, 3000);
+
+            setTimeout(() => {
+                textoDinamico.innerText = "Eu poderia passar a vida inteira encontrando novos motivos para te amar.";
+            }, 7500);
+
+            setTimeout(() => {
+                textoDinamico.innerHTML = "❤️ Quer namorar comigo? ❤️";
+                document.getElementById('container-decisao').classList.remove('hidden');
+                configurarBotaoNao();
+            }, 12000);
+        }
+
+        // --- LÓGICA DO BOTÃO NÃO FUGIR ---
+        function configurarBotaoNao() {
+            const btnNao = document.getElementById('btn-nao');
+            
+            const moverBotao = () => {
+                btnNao.innerText = frasesNao[indexFraseNao];
+                indexFraseNao = (indexFraseNao + 1) % frasesNao.length;
+
+                const container = document.getElementById('container-decisao');
+                const maxX = container.clientWidth - btnNao.clientWidth;
+                const maxY = 140; 
+
+                const randomX = Math.floor(Math.random() * maxX);
+                const randomY = Math.floor(Math.random() * maxY) - 60;
+
+                btnNao.style.left = `${randomX}px`;
+                btnNao.style.top = `${randomY}px`;
+            };
+
+            btnNao.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                moverBotao();
+            });
+
+            btnNao.addEventListener('mouseover', () => {
+                moverBotao();
+            });
+        }
+
+        function aceitarPedido() {
+            document.getElementById('tela-pedido').classList.add('hidden');
+            document.getElementById('tela-final').classList.remove('hidden');
+            document.body.style.background = "#000000";
+            choverCoracoesFinais();
+        }
+
+        // --- ANIMAÇÕES E EFEITOS VISUAIS ---
+        function criarEstrelas() {
+            const container = document.getElementById('starsContainer');
+            for (let i = 0; i < 40; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                star.style.width = `${Math.random() * 3 + 1}px`;
+                star.style.height = star.style.width;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                container.appendChild(star);
+            }
+        }
+
+        function criarCoraçoesFlutuantes() {
+            const container = document.getElementById('heartsContainer');
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-particle');
+                heart.innerHTML = Math.random() > 0.5 ? '🧡' : '🍊';
+                heart.style.left = `${Math.random() * 90}%`;
+                heart.style.animationDuration = `${Math.random() * 3 + 4}s`;
+                heart.style.fontSize = `${Math.random() * 15 + 15}px`;
+                container.appendChild(heart);
+
+                setTimeout(() => { heart.remove(); }, 7000);
+            }, 800);
+        }
+
+        function choverCoracoesFinais() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('final-heart');
+                heart.innerHTML = '🧡';
+                heart.style.left = `${Math.random() * 100}%`;
+                heart.style.top = `-50px`;
+                heart.style.animationDuration = `${Math.random() * 2 + 2}s`;
+                document.body.appendChild(heart);
+                
+                setTimeout(() => { heart.remove(); }, 4000);
+            }, 100);
+        }
+
+        window.onload = () => {
+            criarEstrelas();
+            criarCoraçoesFlutuantes();
+        };
+    </script>
+</body>
+</html>
